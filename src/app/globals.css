@@ -1,26 +1,143 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* The colour of the light in the room. Films change it as they pass. */
+@property --light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffe2bd;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Radius of the hole in the iris that opens each page. */
+@property --iris {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --color-ink: #050505;
+  --color-coal: #121212;
+  --color-bone: #f2f2f0;
+  --color-muted: #9a9a98;
+
+  --font-sans: var(--font-instrument), sans-serif;
+  --font-display: var(--font-anybody), sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
+
+  /* Entrances only define a "from", so elements settle on their own styles. */
+  --animate-rise: rise 1s var(--ease-out-expo) both;
+  --animate-fade: fade 0.5s ease-out both;
+  /* Type that opens from condensed to wide, like a shutter. */
+  --animate-widen: widen 1.4s var(--ease-out-expo) both;
+
+  @keyframes rise {
+    from { opacity: 0; translate: 0 var(--rise, 40px); }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+  }
+  @keyframes widen {
+    from { opacity: 0; font-stretch: 50%; }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    background: var(--color-ink);
+    transition: --light 0.9s ease-out;
+  }
+
+  body {
+    background: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--light);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--light);
+    outline-offset: 4px;
+  }
+
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    background: var(--color-ink);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Headlines: the wide, thin-to-heavy voice that sits beside the logo. */
+@utility headline {
+  font-family: var(--font-display);
+  font-stretch: 130%;
+  font-weight: 650;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+/* Drifts into place as it scrolls into view, where the browser can do that. */
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+      --rise: 90px;
+    }
+  }
+}
+
+/* A sheet of black with a round hole in it, opening from the middle. */
+.iris {
+  display: none;
+
+  @media (prefers-reduced-motion: no-preference) {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    pointer-events: none;
+    background: var(--color-ink);
+    --iris: 160%;
+    mask-image: radial-gradient(
+      circle at 50% 50%,
+      transparent calc(var(--iris) - 1%),
+      black var(--iris)
+    );
+    animation: iris 0.95s var(--ease-in-out-quint) both;
+  }
+}
+
+@keyframes iris {
+  from { --iris: 0%; }
+}
+
+/* Where the logo sits in the hero. The intro and the canvas both follow it. */
+.hero-mark {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(80vw, 66svh);
+  height: auto;
+  aspect-ratio: 1000 / 865;
 }
