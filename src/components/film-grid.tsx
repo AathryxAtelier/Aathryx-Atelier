@@ -73,7 +73,8 @@ function FilmCard({ film, eager, onOpen }: { film: Film; eager: boolean; onOpen:
         />
       </button>
       <h2 className="headline mt-4 text-[clamp(1.125rem,2.4vw,2.6rem)]">{film.title}</h2>
-      <p className="mt-1.5 text-sm text-muted">{film.kind}</p>
+      <p className="mt-1.5 text-sm">{film.kind}</p>
+      <p className="mt-1.5 max-w-[46ch] text-sm text-muted">{film.description}</p>
     </li>
   );
 }

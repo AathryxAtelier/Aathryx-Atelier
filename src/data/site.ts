@@ -10,9 +10,10 @@ export const siteUrl = (
 
 export const site = {
   name: "Aathryx Atelier",
-  title: "Ad agency",
+  title: "Ad agency for commercials, events and campaigns",
   description:
     "Aathryx Atelier is an ad agency. Commercials, live events, photography and campaigns people actually look at.",
+  services: ["Commercials", "Launch films", "Event coverage", "Photo campaigns", "Reels for social"],
   phone: "+91 79785 49278",
   email: "aathryxatelier@gmail.com",
   instagram: "https://www.instagram.com/aathryxatelier/",
@@ -35,10 +36,35 @@ export function whatsappLink(message?: string) {
   return `https://wa.me/${number}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
 }
 
+/** The work pages. `title` and `description` are what search results show. */
 export const categories = [
-  { label: "Commercial", href: "/commercial" },
-  { label: "Concert", href: "/concert" },
-  { label: "Model", href: "/model" },
-  { label: "Moments", href: "/moments" },
+  {
+    label: "Commercial",
+    href: "/commercial",
+    title: "Commercials and campaign films",
+    description:
+      "Watch ten campaign films by Aathryx Atelier: product launches, real estate, nightlife, food, beauty, concerts and festivals.",
+  },
+  {
+    label: "Concert",
+    href: "/concert",
+    title: "Concert and live event photography",
+    description:
+      "Concert photography by Aathryx Atelier, shot from the pit: Amaal Mallik, Kailash Kher, Shradha, DJs and the crowds in front of them.",
+  },
+  {
+    label: "Model",
+    href: "/model",
+    title: "Portrait, editorial and talent photography",
+    description:
+      "Portraits, editorial and talent campaigns by Aathryx Atelier, with Arpita, Urfi Javed, Nikita Yadav and Laqshay Kapoor.",
+  },
+  {
+    label: "Moments",
+    href: "/moments",
+    title: "Candid photography between the takes",
+    description:
+      "Candid photographs by Aathryx Atelier: soundchecks, crowds, couples and quiet moments nobody planned.",
+  },
 ] as const;
 

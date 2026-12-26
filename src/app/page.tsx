@@ -4,27 +4,16 @@ import { Brief } from "@/components/brief";
 import { Footer } from "@/components/footer";
 import { Behind } from "@/components/home/behind";
 import { Campaigns } from "@/components/home/campaigns";
+import { Faq } from "@/components/home/faq";
 import { Hero } from "@/components/home/hero";
 import { LightsOut } from "@/components/home/lights-out";
 import { Rooms } from "@/components/home/rooms";
 import { SkipAd } from "@/components/home/skip-ad";
+import { JsonLd } from "@/components/json-ld";
 import { SmoothScroll } from "@/components/smooth-scroll";
-import { site, siteUrl } from "@/data/site";
+import { homePage } from "@/lib/seo";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
-
-/** Tells search engines who the agency is and how to reach it. */
-const organization = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: site.name,
-  description: site.description,
-  url: siteUrl,
-  logo: `${siteUrl}/apple-icon.png`,
-  email: site.email,
-  telephone: site.phone,
-  sameAs: [site.instagram],
-};
 
 export default function HomePage() {
   // The first thing the hero shows, and it sits too deep in an SVG to be found early.
@@ -32,10 +21,7 @@ export default function HomePage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd data={homePage()} />
       <SmoothScroll />
       <main>
         <Hero />
@@ -44,6 +30,7 @@ export default function HomePage() {
         <LightsOut />
         <Rooms />
         <Behind />
+        <Faq />
         <Brief />
       </main>
       <Footer />

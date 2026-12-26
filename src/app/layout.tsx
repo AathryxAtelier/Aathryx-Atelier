@@ -29,8 +29,12 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     locale: "en_IN",
+    // Resolved against whichever page is being shown.
+    url: "./",
   },
   twitter: { card: "summary_large_image" },
+  // Lets search results use the large pictures, video previews and full answers.
+  robots: { "max-image-preview": "large", "max-video-preview": -1, "max-snippet": -1 },
 };
 
 export const viewport: Viewport = { themeColor: "#050505", viewportFit: "cover" };
