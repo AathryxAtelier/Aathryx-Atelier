@@ -64,7 +64,9 @@ export function Campaigns() {
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const layout = useRef<{ widths: number[]; centers: number[]; half: number } | null>(null);
+  const caption = useRef<HTMLDivElement>(null);
+  const reels = useRef<HTMLDivElement>(null);
+  const layout = useRef<{ widths: number[]; centers: number[]; half: number; shift: number } | null>(null);
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState<number | null>(null);
   const near = useNear(section);
@@ -91,7 +93,9 @@ export function Campaigns() {
   useEffect(() => {
     const sectionElement = section.current;
     const canvasElement = canvas.current;
-    if (!near || !sectionElement || !canvasElement) return;
+    const captionElement = caption.current;
+    const reelsElement = reels.current;
+    if (!near || !sectionElement || !canvasElement || !captionElement || !reelsElement) return;
 
     const still = prefersStill();
     let renderer: Renderer;
@@ -124,7 +128,6 @@ export function Campaigns() {
     const scene = new Transform();
     const strip = new Transform();
     strip.setParent(scene);
-    strip.position.y = 0.1; // Clear of the title
     const geometry = new Plane(gl, { widthSegments: 48, heightSegments: 8 });
 
     const items = films.map((film, index) => {
@@ -156,8 +159,21 @@ export function Campaigns() {
       canvasElement.style.height = "";
       camera.perspective({ aspect: width / height });
       const half = width / height;
-      const boxWidth = half * 2 * (half > 1 ? 0.56 : 0.84);
-      const boxHeight = 1.12;
+
+      // The film sits in the room above the title. On a phone held sideways
+      // there is none, so it moves to the right and the title keeps the left.
+      const beside = window.matchMedia("(max-height: 31rem) and (orientation: landscape)").matches;
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const line = parseFloat(getComputedStyle(captionElement.querySelector(".headline")!).lineHeight);
+      const title = captionElement.getBoundingClientRect().bottom - canvasElement.getBoundingClientRect().top;
+      const top = (beside ? 3.5 : 4.5) * rem;
+      // Titles run to two lines on a narrow screen.
+      const bottom = beside ? height - 1.5 * rem : title - line * (width < 768 ? 2 : 1) - 2.5 * rem;
+      const boxWidth = half * 2 * (beside ? 0.45 : half > 1 ? 0.56 : 0.84);
+      const boxHeight = clamp(((bottom - top) / height) * 2, 0.6, beside ? 1.4 : 1.12);
+      const shift = beside ? half * 0.38 : 0;
+      strip.position.x = shift;
+      strip.position.y = 1 - (top + bottom) / height;
 
       const widths = items.map(({ film, uniforms }) => {
         const size = filmSize(film);
@@ -172,7 +188,7 @@ export function Campaigns() {
         edge += itemWidth + GAP;
         return center;
       });
-      layout.current = { widths, centers, half };
+      layout.current = { widths, centers, half, shift };
     };
     const resize = new ResizeObserver(place);
     resize.observe(canvasElement);
@@ -233,7 +249,10 @@ export function Campaigns() {
           // Only the film in the middle runs; its neighbours hold their frame.
           if (!still && distance === 0 && !item.video) {
             const video = document.createElement("video");
-            Object.assign(video, { muted: true, loop: true, playsInline: true, src: filmLoop(item.film) });
+            const { width, height } = filmSize(item.film);
+            Object.assign(video, { muted: true, loop: true, playsInline: true, src: filmLoop(item.film), width, height });
+            // Safari only hands frames to WebGL from a video that is on the page.
+            reelsElement.append(video);
             item.video = video;
             item.frames = watchFrames(video);
           }
@@ -266,6 +285,7 @@ export function Campaigns() {
       for (const { video, frames } of items) {
         frames?.stop();
         video?.pause();
+        video?.remove();
       }
     };
   }, [near]);
@@ -295,7 +315,7 @@ export function Campaigns() {
     const box = event.currentTarget.getBoundingClientRect();
     const plan = layout.current;
     if (!plan) return setPlaying(active);
-    const x = (((event.clientX - box.left) / box.width) * 2 - 1) * plan.half + plan.centers[active];
+    const x = (((event.clientX - box.left) / box.width) * 2 - 1) * plan.half - plan.shift + plan.centers[active];
     const hit = plan.centers.findIndex((center, i) => Math.abs(x - center) <= plan.widths[i] / 2 + GAP);
     if (hit === active) setPlaying(active);
     else if (hit !== -1) scrollPage(scrollFor(hit));
@@ -318,6 +338,7 @@ export function Campaigns() {
         <h2 id="work-title" className="sr-only">
           Campaigns
         </h2>
+        <div ref={reels} aria-hidden className="pointer-events-none absolute top-0 left-0 opacity-0 *:absolute *:max-w-none" />
         <canvas ref={canvas} aria-hidden className="absolute inset-0 size-full" />
         {/* Stands in for the wave where WebGL is not available. */}
         {/* eslint-disable-next-line @next/next/no-img-element -- already sized for this slot */}
@@ -326,7 +347,7 @@ export function Campaigns() {
           alt=""
           loading="lazy"
           {...filmSize(film)}
-          className="absolute inset-x-0 top-[12svh] mx-auto hidden h-[50svh] w-auto max-w-[90vw] object-contain group-data-flat/stage:block"
+          className="absolute inset-x-0 top-[12svh] mx-auto hidden h-[50svh] w-auto max-w-[90vw] object-contain group-data-flat/stage:block short:left-[46vw] short:h-[64svh] short:max-w-[42vw]"
         />
         <div
           data-cursor="Play"
@@ -351,22 +372,24 @@ export function Campaigns() {
           onPointerCancel={() => (drag.current = null)}
         />
 
-        <div className="pointer-events-none absolute inset-x-5 bottom-24 md:inset-x-10 md:bottom-9">
-          <div key={film.slug} className="flex flex-col gap-2 md:max-w-[70vw]">
-            <p className="text-sm text-(--light) motion-safe:animate-fade">{film.kind}</p>
-            <p className="headline text-[clamp(38px,7.2vw,124px)] motion-safe:animate-widen">
-              {film.title}
-            </p>
+        <div className="pointer-events-none absolute inset-x-0 bottom-24 gutter md:bottom-9 short:bottom-5">
+          <div ref={caption} className="md:max-w-[70vw] short:max-w-[42vw]">
+            <div key={film.slug} className="flex flex-col gap-2">
+              <p className="text-sm text-(--light) motion-safe:animate-fade">{film.kind}</p>
+              <p className="headline text-[clamp(min(2.375rem,9.4vw),7.2vw,7.75rem)] short:text-[4vw] motion-safe:animate-widen">
+                {film.title}
+              </p>
+            </div>
           </div>
-          <div className="pointer-events-auto mt-5 flex flex-wrap items-center gap-x-6 gap-y-1">
+          <div className="pointer-events-auto mt-5 flex flex-wrap items-center gap-x-6 gap-y-1 short:mt-3 short:max-w-[42vw]">
             <button
               type="button"
               onClick={() => setPlaying(active)}
-              className="rounded-full bg-bone px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-(--light)"
+              className="min-h-11 rounded-full bg-bone px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-(--light)"
             >
               Play with sound
             </button>
-            <ul className="flex basis-full md:max-w-90 md:flex-1" aria-label="All campaigns">
+            <ul className="flex basis-full md:max-w-90 md:flex-1 short:max-w-none short:flex-none short:basis-full" aria-label="All campaigns">
               {films.map(({ slug, title }, index) => (
                 <li key={slug} className="flex-1">
                   <button
@@ -374,7 +397,7 @@ export function Campaigns() {
                     aria-label={title}
                     aria-current={index === active}
                     onClick={() => scrollPage(scrollFor(index))}
-                    className="group block w-full py-4"
+                    className="group grid h-11 w-full items-center"
                   >
                     <span className="block h-0.5 bg-bone/25 transition-[background-color,scale] duration-300 group-hover:bg-bone group-aria-current:scale-y-250 group-aria-current:bg-(--light)" />
                   </button>

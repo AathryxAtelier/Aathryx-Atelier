@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* A phone on its side: wide enough for columns, but with very little height. */
+@custom-variant short (@media (max-height: 31rem) and (orientation: landscape));
+
+/* Room for the four slanted doors, and the shape for them. */
+@custom-variant doors (@media (min-width: 64rem) and (min-aspect-ratio: 11/10));
+
 /* The colour of the light in the room. Films change it as they pass. */
 @property --light {
   syntax: "<color>";
@@ -45,7 +51,24 @@
 
 @layer base {
   html {
+    --gutter: 1.25rem;
+    --gutter-tight: 0.75rem;
     background: var(--color-ink);
+    /* Very large monitors: everything set in rem grows with the screen. */
+    font-size: clamp(100%, min(0.73vw, 1.5vh), 175%);
+    -webkit-tap-highlight-color: transparent;
+
+    @media (width >= 48rem) {
+      --gutter: 2.5rem;
+      --gutter-tight: 1.25rem;
+    }
+
+    /* iOS scrolls the page behind an open viewer or menu unless it is held. */
+    @media (pointer: coarse) {
+      &:has(dialog:modal, [popover]:popover-open) {
+        overflow: hidden;
+      }
+    }
     transition: --light 0.9s ease-out;
   }
 
@@ -92,6 +115,24 @@
   font-weight: 650;
   line-height: 0.92;
   letter-spacing: -0.035em;
+}
+
+/* Titles that fit both the width and the height of the screen. */
+@utility type-page {
+  font-size: clamp(1.75rem, min(10.6vw, 22svh), 12.5rem);
+}
+@utility type-section {
+  font-size: clamp(min(2.125rem, 10.6vw), min(8.6vw, 17svh), 9.4rem);
+}
+
+/* The page's side margins, never narrower than a notch or a rounded corner. */
+@utility gutter {
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
+}
+@utility gutter-tight {
+  padding-left: max(var(--gutter-tight), env(safe-area-inset-left));
+  padding-right: max(var(--gutter-tight), env(safe-area-inset-right));
 }
 
 /* Drifts into place as it scrolls into view, where the browser can do that. */
@@ -149,4 +190,9 @@
   width: min(80vw, 66svh);
   height: auto;
   aspect-ratio: 1000 / 865;
+
+  @variant short {
+    top: 37%;
+    width: 52svh;
+  }
 }

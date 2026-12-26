@@ -310,7 +310,9 @@ export function Hero() {
           tabIndex={-1}
           onPlay={() => setPaused(false)}
           onPause={() => setPaused(true)}
-          className="pointer-events-none absolute size-px opacity-0"
+          // Safari hands WebGL the video at the size it has on the page, so it
+          // keeps its full size here, unseen.
+          className="pointer-events-none absolute top-0 left-0 h-[720px] w-[1280px] max-w-none opacity-0"
         >
           <source src="/reel/reel-small.mp4" type="video/mp4" media="(max-width: 767px)" />
           <source src="/reel/reel.mp4" type="video/mp4" />
@@ -318,22 +320,21 @@ export function Hero() {
 
         <div
           ref={title}
-          className="absolute inset-x-0 bottom-0 px-5 pb-6 md:px-10 md:pb-10"
+          className="absolute inset-x-0 bottom-0 gutter pb-[max(1.5rem,env(safe-area-inset-bottom))] md:pb-10 short:pb-5"
         >
-          <h1 className="mx-auto w-full max-w-[min(1100px,86vw)]">
+          <h1 className="mx-auto w-full max-w-[min(86vw,165svh,max(1100px,58vw))]">
             <Wordmark className="w-full" />
           </h1>
           <div
-            className={`mt-7 flex items-end justify-between gap-6 pr-20 text-sm md:mt-10 md:pr-28 md:text-base ${
+            className={`mt-7 flex items-end justify-between gap-4 pr-20 text-sm md:mt-10 md:pr-28 md:text-base short:mt-3 short:text-sm ${
               introDone ? "motion-safe:animate-rise" : "motion-safe:opacity-0"
             }`}
           >
             <p>
               An ad agency for things
-              <br />
-              worth looking at.
+              <br className="max-[350px]:hidden" /> worth looking at.
             </p>
-            <button type="button" onClick={togglePlay} className="-m-2 p-2 text-muted hover:text-bone">
+            <button type="button" onClick={togglePlay} className="-m-3 p-3 whitespace-nowrap text-muted hover:text-bone">
               {paused ? "Play reel" : "Pause reel"}
             </button>
           </div>
@@ -341,7 +342,7 @@ export function Hero() {
 
         <div
           ref={line}
-          className="headline pointer-events-none absolute inset-0 grid place-content-center px-5 text-center text-[clamp(44px,10.5vw,190px)] text-white text-shadow-[0_2px_60px_rgb(0_0_0/0.55)] motion-safe:opacity-0 motion-reduce:hidden"
+          className="headline pointer-events-none absolute inset-0 grid place-content-center px-5 text-center text-[clamp(min(2.75rem,12.8vw),min(10.5vw,26svh),11.9rem)] text-white text-shadow-[0_2px_60px_rgb(0_0_0/0.55)] motion-safe:opacity-0 motion-reduce:hidden"
         >
           <p>
             Attention
@@ -350,7 +351,7 @@ export function Hero() {
           </p>
         </div>
       </div>
-      <p className="headline hidden px-5 py-32 text-center text-[clamp(44px,10vw,170px)] motion-reduce:block">
+      <p className="headline hidden px-5 py-32 text-center text-[clamp(min(2.75rem,12.8vw),min(10vw,26svh),10.6rem)] motion-reduce:block">
         Attention is a light.
       </p>
     </section>

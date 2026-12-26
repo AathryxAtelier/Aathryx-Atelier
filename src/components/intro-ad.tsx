@@ -79,7 +79,7 @@ export function IntroAd({ onDone }: { onDone: () => void }) {
     >
       <span
         data-line
-        className="headline absolute inset-x-5 top-1/2 -translate-y-1/2 text-center text-[clamp(28px,5.2vw,84px)]"
+        className="headline absolute inset-x-5 top-1/2 -translate-y-1/2 text-center text-[clamp(1.75rem,5.2vw,5.25rem)]"
       >
         Your attention, please.
       </span>
@@ -98,7 +98,7 @@ export function IntroAd({ onDone }: { onDone: () => void }) {
         <circle data-orb r="26" opacity="0" />
       </svg>
 
-      <span className="absolute right-0 bottom-[14vh] flex items-center gap-3 border border-r-0 border-white/40 bg-black px-5 py-3 text-sm">
+      <span className="absolute right-0 bottom-[14vh] flex items-center gap-3 border border-r-0 border-white/40 bg-black py-3 pr-[max(1.25rem,env(safe-area-inset-right))] pl-5 text-sm">
         {count > 0 ? `Skip ad in ${count}` : "Skip ad"}
         <span aria-hidden>▶|</span>
       </span>

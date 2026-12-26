@@ -20,7 +20,7 @@ export default function ModelPage() {
         </PageHeader>
         {modelCollections.map(({ id, name, photos }, index) => (
           <section key={id} aria-labelledby={id} className="pb-[14vh]">
-            <h2 id={id} className="headline mb-8 px-5 text-[clamp(34px,6.4vw,112px)] md:mb-12 md:px-10">
+            <h2 id={id} className="headline gutter mb-8 text-[clamp(2.125rem,min(6.4vw,14svh),7rem)] md:mb-12">
               {name}
             </h2>
             <PhotoGrid photos={photos} label={`${name}, photographs`} eager={index === 0} />

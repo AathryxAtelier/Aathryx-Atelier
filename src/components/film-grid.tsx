@@ -11,7 +11,7 @@ export function FilmGrid() {
 
   return (
     <>
-      <ul className="grid grid-flow-dense grid-cols-2 gap-x-3 gap-y-10 px-3 pb-[8vh] md:grid-cols-6 md:gap-x-5 md:gap-y-16 md:px-5">
+      <ul className="grid grid-flow-dense grid-cols-2 gap-x-3 gutter-tight gap-y-10 pb-[8vh] md:grid-cols-6 md:gap-x-5 md:gap-y-16">
         {films.map((film, index) => (
           <FilmCard key={film.slug} film={film} eager={index < 2} onOpen={() => setPlaying(index)} />
         ))}
@@ -49,7 +49,7 @@ function FilmCard({ film, eager, onOpen }: { film: Film; eager: boolean; onOpen:
         onFocus={() => preview(true)}
         onBlur={() => preview(false)}
         className={`relative block w-full overflow-hidden transition-shadow duration-700 hover:shadow-[0_0_120px_0_color-mix(in_srgb,var(--light)_40%,transparent)] ${
-          film.shape === "wide" ? "aspect-video md:not-group-nth-last-[-n+2]/wide:aspect-auto md:not-group-nth-last-[-n+2]/wide:h-[44vw]" : "aspect-9/16 md:aspect-auto md:h-[44vw]"
+          film.shape === "wide" ? "aspect-video md:not-group-nth-last-[-n+2]/wide:aspect-auto md:not-group-nth-last-[-n+2]/wide:h-[min(44vw,86svh)]" : "aspect-9/16 md:aspect-auto md:h-[min(44vw,86svh)]"
         }`}
       >
         <Image
@@ -72,7 +72,7 @@ function FilmCard({ film, eager, onOpen }: { film: Film; eager: boolean; onOpen:
           className={`absolute inset-0 size-full object-cover transition-opacity duration-500 ${previewing ? "opacity-100" : "opacity-0"}`}
         />
       </button>
-      <h2 className="headline mt-4 text-[clamp(18px,2.4vw,42px)]">{film.title}</h2>
+      <h2 className="headline mt-4 text-[clamp(1.125rem,2.4vw,2.6rem)]">{film.title}</h2>
       <p className="mt-1.5 text-sm text-muted">{film.kind}</p>
     </li>
   );

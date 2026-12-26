@@ -53,7 +53,7 @@ export function PhotoViewer({
     >
       {photo && index !== null && (
         <div className="flex h-full flex-col text-sm">
-          <div className="flex items-center justify-between px-5 py-4 md:px-10 md:py-6">
+          <div className="flex items-center justify-between gutter pt-[max(1rem,env(safe-area-inset-top))] pb-4 md:py-6 short:py-3">
             <p aria-live="polite">
               {photo.title && <strong className="mr-2 font-semibold">{photo.title}</strong>}
               <span className="text-muted">
@@ -65,7 +65,7 @@ export function PhotoViewer({
             </button>
           </div>
 
-          <div data-dismiss className="relative grid min-h-0 flex-1 place-items-center px-3 md:px-10">
+          <div data-dismiss className="relative grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] place-items-center gutter-tight">
             <Image
               key={photo.src.src}
               src={photo.src}
@@ -77,7 +77,7 @@ export function PhotoViewer({
             />
           </div>
 
-          <div className="flex items-center justify-between px-5 py-4 md:px-10 md:py-6">
+          <div className="flex items-center justify-between gutter pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:pt-6 md:pb-6 short:pt-3 short:pb-[max(0.75rem,env(safe-area-inset-bottom))]">
             <button type="button" onClick={() => step(-1)} className="-m-3 p-3">
               ← Previous
             </button>
