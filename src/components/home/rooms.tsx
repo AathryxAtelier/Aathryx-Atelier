@@ -4,13 +4,13 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { filmLoop, films } from "@/data/films";
-import { concertPhotos, modelCollections, momentPhotos } from "@/data/photos";
+import { concertCollections, modelCollections, momentPhotos } from "@/data/photos";
 import { categories } from "@/data/site";
 import { prefersStill } from "@/lib/motion";
 
 const ROOMS: Record<(typeof categories)[number]["href"], { line: string; image: string | StaticImageData; film?: string }> = {
   "/commercial": { line: "Films for brands, venues and products", image: "/films/night-ride.jpg", film: "night-ride" },
-  "/concert": { line: "Live shows, from the pit", image: concertPhotos[0].src },
+  "/concert": { line: "Live shows, from the pit", image: concertCollections.find(({ id }) => id === "chaar-diwaari")!.photos[0].src },
   "/model": { line: "Portraits, editorial and talent", image: modelCollections[0].photos[2].src },
   "/moments": { line: "What happens between the takes", image: momentPhotos[0].src },
 };

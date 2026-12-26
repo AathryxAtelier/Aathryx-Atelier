@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { filmPoster, films, filmSrc, filmsPublished } from "@/data/films";
-import { concertPhotos, modelCollections, momentPhotos, type Photo, portraits, wallPhotos } from "@/data/photos";
+import { concertCollections, modelCollections, momentPhotos, type Photo, portraits, wallPhotos } from "@/data/photos";
 import { absolute } from "@/lib/seo";
 
 const pictures = (photos: Photo[]) => photos.map(({ src }) => absolute(src.src));
@@ -20,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         publication_date: filmsPublished,
       })),
     },
-    { url: absolute("/concert"), images: pictures(concertPhotos) },
+    { url: absolute("/concert"), images: pictures(concertCollections.flatMap(({ photos }) => photos)) },
     { url: absolute("/model"), images: pictures(modelCollections.flatMap(({ photos }) => photos)) },
     { url: absolute("/moments"), images: pictures(momentPhotos) },
   ];

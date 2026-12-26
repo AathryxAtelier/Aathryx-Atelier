@@ -100,15 +100,6 @@ export const films: Film[] = [
     shape: "wide",
     light: "#ff8f7a",
   },
-  {
-    slug: "spectraseek",
-    title: "SpectraSeek",
-    kind: "Product launch",
-    description: "The launch film for SpectraSeek, a hiring platform that matches skills to jobs.",
-    seconds: 34,
-    shape: "wide",
-    light: "#a56bff",
-  },
 ];
 
 export const filmSrc = (film: Film) => `/films/${film.slug}.mp4`;
