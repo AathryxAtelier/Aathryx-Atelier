@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { preload } from "react-dom";
 import { Brief } from "@/components/brief";
 import { Footer } from "@/components/footer";
+import { About } from "@/components/home/about";
 import { Behind } from "@/components/home/behind";
 import { Campaigns } from "@/components/home/campaigns";
 import { Faq } from "@/components/home/faq";
@@ -29,6 +30,7 @@ export default function HomePage() {
         <Campaigns />
         <LightsOut />
         <Rooms />
+        <About />
         <Behind />
         <Faq />
         <Brief />

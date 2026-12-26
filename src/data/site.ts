@@ -13,10 +13,16 @@ export const site = {
   title: "Ad agency for commercials, events and campaigns",
   description:
     "Aathryx Atelier is an ad agency. Commercials, live events, photography and campaigns people actually look at.",
+  /** The About section. The first sentence is set large. */
+  about: [
+    "Aathryx Atelier is a creative advertising agency specialising in cinematic ad filmmaking.",
+    "We turn brand stories into visually compelling, emotionally engaging experiences. From concept development to production, we bring ideas to life through powerful storytelling. We blend cinematic visuals, creative direction, and strategic thinking to make brands stand out.",
+  ],
   services: ["Commercials", "Launch films", "Event coverage", "Photo campaigns", "Reels for social"],
   phone: "+91 79785 49278",
   email: "aathryxatelier@gmail.com",
   instagram: "https://www.instagram.com/aathryxatelier/",
+  founder: "Kasis Sahoo",
   photographer: {
     name: "Nippon Nitya",
     links: [

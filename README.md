@@ -34,6 +34,8 @@ Every page is static. There is no database, no login and no tracking.
 | --- | --- |
 | Phone, email, social links, description | `src/data/site.ts` |
 | Page titles and descriptions in search results | `src/data/site.ts` |
+| About text | `src/data/site.ts` |
+| Portraits of the founders | `src/assets/photos/featured/` |
 | Questions and answers on the home page | `src/data/faq.ts` |
 | Films: titles, client credits, descriptions, order | `src/data/films.ts` |
 | Photos and their descriptions | `src/data/photos.ts` |

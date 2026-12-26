@@ -147,6 +147,24 @@
   }
 }
 
+/* Words lit from the top down as they climb the screen. */
+@utility lit {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      color: transparent;
+      background: linear-gradient(var(--color-bone) 45%, rgb(242 242 240 / 0.22) 55%) 0 0 / 100% 220%;
+      background-clip: text;
+      animation: light-up linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 48%;
+    }
+  }
+}
+
+@keyframes light-up {
+  from { background-position: 0 100%; }
+}
+
 /* The opening ad clears itself even if its script never arrives. */
 .intro {
   animation: intro-gone 0s 8s forwards;

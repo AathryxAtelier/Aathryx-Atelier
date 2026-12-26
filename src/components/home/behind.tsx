@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { portrait } from "@/data/photos";
+import { portraits } from "@/data/photos";
 import { site } from "@/data/site";
 
 export function Behind() {
@@ -9,8 +9,8 @@ export function Behind() {
     <section aria-labelledby="behind-title" className="grid items-end gap-12 gutter py-[14vh] md:grid-cols-[5fr_7fr] md:gap-[7vw]">
       <div className="reveal relative aspect-4/5 overflow-hidden">
         <Image
-          src={portrait}
-          alt={`${name} leaning on a bamboo fence, camera in hand`}
+          src={portraits.nippon}
+          alt={`${name} in a varsity jacket, leaning against a mirrored wall lined with neon`}
           fill
           sizes="(min-width: 768px) 40vw, 92vw"
           className="object-cover"
