@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { filmPoster, films, filmSrc, filmsPublished } from "@/data/films";
-import { concertPhotos, modelCollections, momentPhotos, type Photo, portrait, wallPhotos } from "@/data/photos";
+import { concertPhotos, modelCollections, momentPhotos, type Photo, portraits, wallPhotos } from "@/data/photos";
 import { absolute } from "@/lib/seo";
 
 const pictures = (photos: Photo[]) => photos.map(({ src }) => absolute(src.src));
@@ -8,7 +8,7 @@ const pictures = (photos: Photo[]) => photos.map(({ src }) => absolute(src.src))
 /** Every page, with the photographs and films on it. */
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: absolute("/"), images: [absolute(portrait.src), ...pictures(wallPhotos)] },
+    { url: absolute("/"), images: [absolute(portraits.founder.src), absolute(portraits.nippon.src), ...pictures(wallPhotos)] },
     {
       url: absolute("/commercial"),
       videos: films.map((film) => ({

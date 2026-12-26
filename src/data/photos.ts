@@ -24,7 +24,8 @@ import couple from "@/assets/photos/wall/couple.webp";
 import amaal from "@/assets/photos/featured/amaal.webp";
 import kailash from "@/assets/photos/featured/kailash.webp";
 import shradha from "@/assets/photos/featured/shradha.webp";
-import nippon from "@/assets/photos/featured/nippon.webp";
+import founderPortrait from "@/assets/photos/featured/founder.webp";
+import nipponPortrait from "@/assets/photos/featured/nippon-nitya.webp";
 import arpita01 from "@/assets/photos/model/arpita/01.webp";
 import arpita02 from "@/assets/photos/model/arpita/02.webp";
 import arpita03 from "@/assets/photos/model/arpita/03.webp";
@@ -62,7 +63,7 @@ export interface Photo {
   meta?: string;
 }
 
-export const portrait = nippon;
+export const portraits = { founder: founderPortrait, nippon: nipponPortrait };
 
 /** Home page: the dark room. */
 export const wallPhotos: Photo[] = [

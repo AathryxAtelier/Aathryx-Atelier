@@ -9,10 +9,13 @@ export function GET() {
 
 > ${site.description}
 
+${site.about.join(" ")}
+
 - Services: ${site.services.join(", ")}
 - WhatsApp and phone: ${site.phone}
 - Email: ${site.email}
 - Instagram: ${site.instagram}
+- Founder: ${site.founder}
 - Photographer: ${site.photographer.name}
 
 ## Work
