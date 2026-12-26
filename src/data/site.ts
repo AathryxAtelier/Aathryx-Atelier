@@ -49,21 +49,21 @@ export const categories = [
     href: "/commercial",
     title: "Commercials and campaign films",
     description:
-      "Watch ten campaign films by Aathryx Atelier: product launches, real estate, nightlife, food, beauty, concerts and festivals.",
+      "Watch nine campaign films by Aathryx Atelier: products, real estate, nightlife, food, beauty, concerts and festivals.",
   },
   {
     label: "Concert",
     href: "/concert",
     title: "Concert and live event photography",
     description:
-      "Concert photography by Aathryx Atelier, shot from the pit: Amaal Mallik, Kailash Kher, Shradha, DJs and the crowds in front of them.",
+      "Concert photography by Aathryx Atelier, shot from the pit: Amaal Mallik, Kailash Kher, Javed Ali, Chaar Diwaari, Mohammed Irfan and Shradha Mishra.",
   },
   {
     label: "Model",
     href: "/model",
     title: "Portrait, editorial and talent photography",
     description:
-      "Portraits, editorial and talent campaigns by Aathryx Atelier, with Arpita, Urfi Javed, Nikita Yadav and Laqshay Kapoor.",
+      "Portraits, editorial and talent campaigns by Aathryx Atelier, with Urfi Javed, Arpita, Nikita Yadav and Laqshay Kapoor.",
   },
   {
     label: "Moments",

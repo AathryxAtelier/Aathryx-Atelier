@@ -18,7 +18,7 @@ export const faq = [
   {
     question: "What have you worked on?",
     answer:
-      "Films from the Walker World festival in Bhubaneswar, the Enigma club, a Shradha concert and the launch of SpectraSeek, plus Lipstick and House of Desire for Cook My Content. In stills: Amaal Mallik, Kailash Kher, Urfi Javed and Laqshay Kapoor.",
+      "Films from the Walker World festival in Bhubaneswar, the Enigma club and a Shradha Mishra concert, plus Lipstick and House of Desire for Cook My Content. In stills: Urfi Javed, Laqshay Kapoor, Amaal Mallik, Kailash Kher, Javed Ali, Chaar Diwaari and Mohammed Irfan.",
   },
   {
     question: "Who is behind the camera?",

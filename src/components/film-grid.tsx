@@ -37,7 +37,7 @@ function FilmCard({ film, eager, onOpen }: { film: Film; eager: boolean; onOpen:
   return (
     <li
       style={{ "--light": film.light } as React.CSSProperties}
-      className={`reveal ${film.shape === "wide" ? "group/wide col-span-2 md:col-span-4 md:nth-last-[-n+2]:col-span-3" : "md:col-span-2"}`}
+      className={`reveal ${film.shape === "wide" ? "col-span-2 md:col-span-4 md:last:col-span-6" : "md:col-span-2"}`}
     >
       <button
         type="button"
@@ -48,8 +48,8 @@ function FilmCard({ film, eager, onOpen }: { film: Film; eager: boolean; onOpen:
         onPointerLeave={() => preview(false)}
         onFocus={() => preview(true)}
         onBlur={() => preview(false)}
-        className={`relative block w-full overflow-hidden transition-shadow duration-700 hover:shadow-[0_0_120px_0_color-mix(in_srgb,var(--light)_40%,transparent)] ${
-          film.shape === "wide" ? "aspect-video md:not-group-nth-last-[-n+2]/wide:aspect-auto md:not-group-nth-last-[-n+2]/wide:h-[min(44vw,86svh)]" : "aspect-9/16 md:aspect-auto md:h-[min(44vw,86svh)]"
+        className={`relative block w-full overflow-hidden transition-shadow duration-700 hover:shadow-[0_0_120px_0_color-mix(in_srgb,var(--light)_40%,transparent)] md:aspect-auto md:h-[min(44vw,86svh)] ${
+          film.shape === "wide" ? "aspect-video" : "aspect-9/16"
         }`}
       >
         <Image
