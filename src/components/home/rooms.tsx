@@ -19,10 +19,10 @@ const ROOMS: Record<(typeof categories)[number]["href"], { line: string; image: 
 export function Rooms() {
   return (
     <section aria-labelledby="rooms-title" className="overflow-hidden py-[14vh]">
-      <h2 id="rooms-title" className="headline reveal mb-12 px-5 text-[clamp(34px,8.6vw,150px)] md:mb-16 md:px-10">
+      <h2 id="rooms-title" className="headline reveal gutter type-section mb-12 md:mb-16">
         What we point it at.
       </h2>
-      <ul className="flex flex-col gap-2 md:-mx-[9svh] md:h-[82svh] md:flex-row md:gap-3">
+      <ul className="grid gap-2 sm:grid-cols-2 doors:-mx-[9svh] doors:flex doors:h-[82svh] doors:gap-3">
         {categories.map(({ label, href }, index) => (
           <Room key={href} label={label} href={href} first={index === 0} {...ROOMS[href]} />
         ))}
@@ -54,7 +54,7 @@ function Room({
   };
 
   return (
-    <li className={`relative h-[34svh] overflow-hidden transition-[flex-grow] duration-900 ease-out-expo md:h-auto md:basis-0 md:-skew-x-12 md:hover:grow-[2.3] md:has-focus-visible:grow-[2.3] ${first ? "md:grow-[1.7]" : "md:grow"}`}>
+    <li className={`relative h-[34svh] min-h-44 overflow-hidden transition-[flex-grow] duration-900 ease-out-expo doors:h-auto doors:basis-0 doors:-skew-x-12 doors:hover:grow-[2.3] doors:has-focus-visible:grow-[2.3] ${first ? "doors:grow-[1.7]" : "doors:grow"}`}>
       <Link
         href={href}
         data-cursor="Enter"
@@ -65,14 +65,14 @@ function Room({
         className="group block size-full -outline-offset-4"
       >
         {/* Leans back against the door, and wide enough to cover its corners. */}
-        <span className="absolute inset-y-0 left-1/2 block w-full -translate-x-1/2 md:w-[max(100%,46vw)] md:skew-x-12 md:scale-x-[1.45] md:scale-y-[1.12]">
-          <span className="absolute inset-0 md:scale-x-[0.69] md:scale-y-[0.893]">
-            <span className="absolute inset-0 md:-inset-x-[24%] md:-inset-y-[6%]">
+        <span className="absolute inset-y-0 left-1/2 block w-full -translate-x-1/2 doors:w-[max(100%,46vw)] doors:skew-x-12 doors:scale-x-[1.45] doors:scale-y-[1.12]">
+          <span className="absolute inset-0 doors:scale-x-[0.69] doors:scale-y-[0.893]">
+            <span className="absolute inset-0 doors:-inset-x-[24%] doors:-inset-y-[6%]">
               <Image
                 src={image}
                 alt=""
                 fill
-                sizes="(min-width: 768px) 60vw, 100vw"
+                sizes="(min-width: 1024px) 60vw, (min-width: 640px) 50vw, 100vw"
                 className="object-cover object-[50%_30%] brightness-60 transition-[filter,scale] duration-900 ease-out-expo group-hover:scale-104 group-hover:brightness-100 group-focus-visible:brightness-100"
               />
               {clip && (
@@ -91,10 +91,10 @@ function Room({
             </span>
           </span>
         </span>
-        <span className={`absolute inset-x-0 bottom-0 block bg-linear-to-t from-ink/85 to-transparent px-5 pt-20 pb-5 md:pr-4 md:pb-10 ${first ? "md:pl-[calc(18svh+2.5rem)]" : "md:pl-14"}`}>
-          <span className="block md:skew-x-12">
-            <span className="headline block whitespace-nowrap text-[clamp(28px,2.5vw,48px)]">{label}</span>
-            <span className="mt-2 block text-sm text-bone/80 md:max-w-60">{line}</span>
+        <span className={`absolute inset-x-0 bottom-0 block bg-linear-to-t from-ink/85 to-transparent px-5 pt-20 pb-5 doors:pr-4 doors:pb-10 ${first ? "doors:pl-[calc(18svh+2.5rem)]" : "doors:pl-14"}`}>
+          <span className="block doors:skew-x-12">
+            <span className="headline block whitespace-nowrap text-[1.75rem] doors:text-[clamp(1.5rem,2.2vw,3rem)]">{label}</span>
+            <span className="mt-2 block text-sm text-bone/80 doors:max-w-[min(15rem,16vw)]">{line}</span>
           </span>
         </span>
       </Link>

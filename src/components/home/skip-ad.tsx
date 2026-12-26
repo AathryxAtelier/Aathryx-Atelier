@@ -41,9 +41,9 @@ export function SkipAd() {
     <section
       ref={area}
       aria-label="Our promise"
-      className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-5 py-32 text-center"
+      className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-5 py-32 text-center short:py-20"
     >
-      <h2 className="headline reveal text-[clamp(34px,8.6vw,150px)]">
+      <h2 className="headline reveal type-section">
         People skip ads.
         <br />
         We make the other&nbsp;kind.
@@ -62,7 +62,7 @@ export function SkipAd() {
           }
         }}
         style={{ translate: `${offset.x}px ${offset.y}px` }}
-        className="mt-16 flex items-center gap-3 border border-white/40 bg-black px-6 py-4 transition-[translate] duration-500 ease-out-expo motion-reduce:transition-none"
+        className="mt-16 short:mt-8 flex items-center gap-3 border border-white/40 bg-black px-6 py-4 transition-[translate] duration-500 ease-out-expo motion-reduce:transition-none"
       >
         {LABELS[dodges]} <span aria-hidden>▶|</span>
       </button>

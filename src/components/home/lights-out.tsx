@@ -34,7 +34,7 @@ export function LightsOut() {
           role="switch"
           aria-checked={on}
           onClick={() => setOn(!on)}
-          className="pointer-events-auto absolute top-[calc(100svh-4.75rem)] left-5 flex items-center gap-3 rounded-full bg-bone py-2.5 pr-5 pl-3 text-sm font-medium text-ink transition-colors hover:bg-(--light) md:top-[calc(100svh-5.25rem)] md:left-10"
+          className="pointer-events-auto absolute top-[calc(100svh-4.75rem)] left-[max(var(--gutter),env(safe-area-inset-left))] flex min-h-11 items-center gap-3 rounded-full bg-bone py-2.5 pr-5 pl-3 text-sm font-medium text-ink transition-colors hover:bg-(--light) md:top-[calc(100svh-5.25rem)]"
         >
           <span className="flex h-5 w-9 rounded-full bg-ink p-0.5">
             <span className={`size-4 rounded-full transition-[translate,background-color] duration-300 ${on ? "translate-x-4 bg-(--light)" : "bg-muted"}`} />
@@ -43,8 +43,8 @@ export function LightsOut() {
         </button>
       </div>
 
-      <div className="relative z-20 px-5 pt-[24vh] pb-[12vh] md:px-10">
-        <h2 id="lights-title" className="headline reveal max-w-[12ch] text-[clamp(34px,8.6vw,150px)]">
+      <div className="relative z-20 gutter pt-[24vh] pb-[12vh]">
+        <h2 id="lights-title" className="headline reveal max-w-[12ch] type-section">
           Everyone looks where the light falls.
         </h2>
         <p className="mt-8 max-w-[38ch] text-muted md:text-lg">
@@ -52,7 +52,7 @@ export function LightsOut() {
         </p>
       </div>
 
-      <ul className="columns-2 gap-3 px-3 md:columns-4 md:gap-5 md:px-5">
+      <ul className="gutter-tight columns-2 gap-3 md:columns-4 md:gap-5">
         {wallPhotos.map((photo, index) => (
           <li key={photo.src.src} className="mb-3 break-inside-avoid md:mb-5">
             <button

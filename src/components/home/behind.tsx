@@ -6,7 +6,7 @@ export function Behind() {
   const { name, links } = site.photographer;
 
   return (
-    <section aria-labelledby="behind-title" className="grid items-end gap-12 px-5 py-[14vh] md:grid-cols-[5fr_7fr] md:gap-[7vw] md:px-10">
+    <section aria-labelledby="behind-title" className="grid items-end gap-12 gutter py-[14vh] md:grid-cols-[5fr_7fr] md:gap-[7vw]">
       <div className="reveal relative aspect-4/5 overflow-hidden">
         <Image
           src={portrait}
@@ -17,7 +17,7 @@ export function Behind() {
         />
       </div>
       <div className="md:pb-6">
-        <h2 id="behind-title" className="headline text-[clamp(34px,5.4vw,94px)]">
+        <h2 id="behind-title" className="headline text-[clamp(min(2.125rem,10.6vw),min(5.4vw,13svh),5.9rem)]">
           Behind the lens, {name}.
         </h2>
         <blockquote className="mt-9 max-w-[46ch] text-lg leading-relaxed text-bone/85 md:text-xl">
@@ -31,7 +31,7 @@ export function Behind() {
               <a
                 href={href}
                 {...(href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
-                className="inline-block border-b border-bone/30 py-1.5 transition-colors hover:border-(--light) hover:text-(--light)"
+                className="inline-block border-b border-bone/30 py-1.5 pointer-coarse:py-3 transition-colors hover:border-(--light) hover:text-(--light)"
               >
                 {label}
               </a>

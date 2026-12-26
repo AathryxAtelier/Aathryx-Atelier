@@ -1,6 +1,5 @@
 "use client";
 
-import gsap from "gsap";
 import Lenis from "lenis";
 import { useEffect } from "react";
 import { useIntroDone } from "@/components/intro";
@@ -23,16 +22,11 @@ export function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const instance = new Lenis({ autoRaf: false });
-    const raf = (time: number) => instance.raf(time * 1000);
-
+    const instance = new Lenis({ autoRaf: true });
     if (!introDone) instance.stop();
     lenis = instance;
-    gsap.ticker.add(raf);
-    gsap.ticker.lagSmoothing(0);
 
     return () => {
-      gsap.ticker.remove(raf);
       instance.destroy();
       lenis = null;
     };

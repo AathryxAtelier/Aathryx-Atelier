@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { WhatsAppIcon } from "@/components/logo";
 import { clamp } from "@/lib/motion";
 import { site, whatsappLink } from "@/data/site";
@@ -11,6 +11,8 @@ const WHEN = ["this week", "this month", "in a few months", "when it's right"];
 
 /** The contact form is an ad: your name in lights, and a sentence to finish. */
 export function Brief() {
+  // Pages stay mounted after navigation, so a fixed id would repeat.
+  const id = useId();
   const [name, setName] = useState("");
   const [what, setWhat] = useState(WHAT[0]);
   const [goal, setGoal] = useState(GOAL[0]);
@@ -26,16 +28,15 @@ export function Brief() {
 
   return (
     <section
-      id="brief"
-      aria-labelledby="brief-title"
+      aria-labelledby={`${id}title`}
       className="relative overflow-hidden bg-[radial-gradient(ellipse_80%_60%_at_50%_30%,color-mix(in_srgb,var(--light)_16%,transparent),transparent)] py-[16vh]"
     >
-      <h2 id="brief-title" className="px-5 text-center text-lg md:text-2xl">
-        <label htmlFor="brand">Put your name in lights.</label>
+      <h2 id={`${id}title`} className="gutter text-center text-lg md:text-2xl">
+        <label htmlFor={`${id}brand`}>Put your name in lights.</label>
       </h2>
 
       <input
-        id="brand"
+        id={`${id}brand`}
         type="text"
         value={name}
         onChange={(event) => setName(event.target.value)}
@@ -49,7 +50,7 @@ export function Brief() {
       />
       <div aria-hidden className="mx-auto h-px w-[86vw] bg-linear-to-r from-transparent via-(--light) to-transparent" />
 
-      <p className="headline mx-auto mt-[9vh] max-w-[21ch] px-5 text-center text-[clamp(26px,4.4vw,70px)] leading-[1.22] md:max-w-[24ch]">
+      <p className="headline mx-auto mt-[9vh] max-w-[21ch] px-5 text-center text-[clamp(min(1.625rem,8vw),4.4vw,4.4rem)] leading-[1.22] md:max-w-[24ch]">
         We need <Choice label="What you need" value={what} options={WHAT} onChange={setWhat} />{" "}
         so people <Choice label="What people should do" value={goal} options={GOAL} onChange={setGoal} />,{" "}
         <Choice label="When" value={when} options={WHEN} onChange={setWhen} />.
@@ -60,18 +61,18 @@ export function Brief() {
           href={whatsappLink(message)}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-3 rounded-full bg-bone px-8 py-5 text-lg font-semibold text-ink shadow-[0_0_110px_10px_color-mix(in_srgb,var(--light)_40%,transparent)] transition-[background-color,scale] duration-500 ease-out-expo hover:scale-105 hover:bg-(--light)"
+          className="flex items-center gap-3 rounded-full bg-bone px-[min(1.5rem,6vw)] py-4 text-[min(1rem,4.4vw)] font-semibold whitespace-nowrap sm:px-8 sm:py-5 sm:text-lg text-ink shadow-[0_0_110px_10px_color-mix(in_srgb,var(--light)_40%,transparent)] transition-[background-color,scale] duration-500 ease-out-expo hover:scale-105 hover:bg-(--light)"
         >
           <WhatsAppIcon className="size-7" />
           Send the brief on WhatsApp
         </a>
         <p className="text-sm text-muted">
           or call{" "}
-          <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="py-2 text-bone underline underline-offset-4">
+          <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="py-3 text-bone underline underline-offset-4">
             {site.phone}
           </a>{" "}
           or{" "}
-          <a href={`mailto:${site.email}`} className="py-2 text-bone underline underline-offset-4">
+          <a href={`mailto:${site.email}`} className="py-3 text-bone underline underline-offset-4">
             email us
           </a>
         </p>
@@ -92,7 +93,8 @@ function Choice({
   onChange: (value: string) => void;
 }) {
   return (
-    // The visible words size the box; the real select lies on top of them.
+    // The visible words size the box; the real select lies on top of them. Its
+    // own text stays at 16px, or iOS zooms the page when it opens.
     <span className="relative inline-block border-b-2 border-(--light) text-(--light) has-focus-visible:outline-2 has-focus-visible:outline-offset-4">
       <span aria-hidden>
         {value}
@@ -102,7 +104,7 @@ function Choice({
         aria-label={label}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="absolute inset-0 size-full cursor-pointer opacity-0"
+        className="absolute inset-0 size-full cursor-pointer text-base opacity-0"
       >
         {options.map((option) => (
           <option key={option} className="bg-ink font-sans text-base text-bone">

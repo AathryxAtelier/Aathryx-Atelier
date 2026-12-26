@@ -7,7 +7,8 @@ import type { Photo } from "@/data/photos";
 
 /**
  * Photographs at their own proportions, in columns. Any photo opens in the
- * viewer.
+ * viewer. They do not use `reveal`: Safari loses track of scroll inside columns
+ * and leaves photos invisible.
  */
 export function PhotoGrid({
   photos,
@@ -23,9 +24,9 @@ export function PhotoGrid({
 
   return (
     <>
-      <ul aria-label={label} className="columns-1 gap-3 px-3 sm:columns-2 md:gap-5 md:px-5 lg:columns-3">
+      <ul aria-label={label} className="gutter-tight columns-1 gap-3 sm:columns-2 md:gap-5 lg:columns-3 min-[2200px]:columns-4">
         {photos.map((photo, index) => (
-          <li key={photo.src.src} className="reveal mb-3 break-inside-avoid md:mb-5">
+          <li key={photo.src.src} className="mb-3 break-inside-avoid md:mb-5">
             <button
               type="button"
               data-cursor="Open"
