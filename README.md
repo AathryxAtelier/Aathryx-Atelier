@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aathryx Atelier
 
-## Getting Started
+The website of Aathryx Atelier, an ad agency. Built with Next.js, React, Tailwind CSS, OGL (WebGL), GSAP and Lenis.
 
-First, run the development server:
+## Run it
+
+Needs Node.js 20.9 or newer.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Before you publish a change:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npm run build
+npm start        # serves the real build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Publish it
 
-## Learn More
+1. Import the repository on a host that runs Next.js, or run `npm run build` and `npm start` on your own server.
+2. Set `NEXT_PUBLIC_SITE_URL` to the domain, for example `https://example.com`. It is read during the build, so build again after changing it.
+3. Open `/sitemap.xml` on the live site, check that it shows the right domain, and submit it in Google Search Console.
 
-To learn more about Next.js, take a look at the following resources:
+Every page is static. There is no database, no login and no tracking.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Change things
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| What | Where |
+| --- | --- |
+| Phone, email, social links, description | `src/data/site.ts` |
+| Films: titles, client credits, order | `src/data/films.ts` |
+| Photos and their descriptions | `src/data/photos.ts` |
+| Colours, fonts, shared motion | `src/app/globals.css` |
+| Link preview picture | `src/app/opengraph-image.jpg` |
+| Security and caching headers | `next.config.ts` |
 
-## Deploy on Vercel
+Each film needs three files in `public/films`: `<slug>.mp4` (full, with sound), `<slug>-loop.mp4` (a silent five-second preview) and `<slug>.jpg` (the poster). Give a replaced film a new slug, because browsers keep films for a day.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Anything loaded from another domain, such as analytics or a video host, has to be allowed in the Content-Security-Policy in `next.config.ts`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`brand/` holds the original logo artwork. The site draws its logo from `src/data/brand.ts`.

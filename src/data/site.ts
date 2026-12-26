@@ -1,3 +1,13 @@
+/**
+ * The public address, for search engines and link previews. Set
+ * NEXT_PUBLIC_SITE_URL to the domain; Vercel fills in its own until then.
+ */
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) ||
+  "http://localhost:3000"
+).replace(/\/$/, "");
+
 export const site = {
   name: "Aathryx Atelier",
   title: "Ad agency",
@@ -6,7 +16,6 @@ export const site = {
   phone: "+91 79785 49278",
   email: "aathryxatelier@gmail.com",
   instagram: "https://www.instagram.com/aathryxatelier/",
-  year: 2026,
   photographer: {
     name: "Nippon Nitya",
     links: [

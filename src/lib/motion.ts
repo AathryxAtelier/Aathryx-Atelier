@@ -56,3 +56,30 @@ export function runWhileVisible(
     onChange?.(false);
   };
 }
+
+/**
+ * Tells whether a video has shown a new frame since the last time it was asked.
+ * Films run at 24 to 30 frames a second, so most screen refreshes have none.
+ */
+export function watchFrames(video: HTMLVideoElement) {
+  let id = 0;
+  let fresh = true;
+  // Older browsers cannot say, so there every frame counts as new.
+  const known = "requestVideoFrameCallback" in video;
+  const onFrame = () => {
+    fresh = true;
+    id = video.requestVideoFrameCallback(onFrame);
+  };
+  if (known) id = video.requestVideoFrameCallback(onFrame);
+
+  return {
+    take() {
+      const had = fresh;
+      if (known) fresh = false;
+      return had;
+    },
+    stop() {
+      if (known) video.cancelVideoFrameCallback(id);
+    },
+  };
+}

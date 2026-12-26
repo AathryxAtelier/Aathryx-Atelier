@@ -3,7 +3,7 @@ import { Anybody, Instrument_Sans } from "next/font/google";
 import { CursorLight } from "@/components/cursor-light";
 import { Header } from "@/components/header";
 import { IntroProvider } from "@/components/intro";
-import { site } from "@/data/site";
+import { site, siteUrl } from "@/data/site";
 import "./globals.css";
 
 const instrument = Instrument_Sans({
@@ -19,6 +19,7 @@ const anybody = Anybody({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${site.name} | ${site.title}`,
     template: `%s | ${site.name}`,
@@ -27,9 +28,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: site.name,
-    title: `${site.name} | ${site.title}`,
-    description: site.description,
+    locale: "en_IN",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#050505" };
@@ -46,7 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </noscript>
         <IntroProvider>
           <Header />
-          {children}
+          <div id="content">{children}</div>
         </IntroProvider>
         <CursorLight />
       </body>

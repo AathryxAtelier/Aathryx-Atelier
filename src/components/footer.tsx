@@ -8,7 +8,7 @@ export function Footer() {
       <Wordmark className="w-full" />
       <div className="mt-10 flex flex-col gap-6 text-sm text-muted md:mt-14 md:flex-row md:items-end md:justify-between md:pr-24">
         <p>
-          © {site.year} {site.name}
+          © {site.name}
         </p>
         <ul className="flex flex-wrap gap-x-7 text-bone">
           <li>

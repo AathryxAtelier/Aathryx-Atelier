@@ -5,7 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import { FilmViewer } from "@/components/film-viewer";
 import { scrollPage } from "@/components/smooth-scroll";
 import { filmLoop, filmPoster, films, filmSize } from "@/data/films";
-import { clamp, lerp, prefersStill, runWhileVisible, stickyProgress } from "@/lib/motion";
+import { clamp, lerp, prefersStill, runWhileVisible, stickyProgress, watchFrames } from "@/lib/motion";
+import { useNear } from "@/lib/use-near";
 
 const VERTEX = /* glsl */ `#version 300 es
 in vec3 position;
@@ -66,6 +67,7 @@ export function Campaigns() {
   const layout = useRef<{ widths: number[]; centers: number[]; half: number } | null>(null);
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState<number | null>(null);
+  const near = useNear(section);
 
   // The film in the middle sets the colour of the light on the page.
   useEffect(() => {
@@ -89,7 +91,7 @@ export function Campaigns() {
   useEffect(() => {
     const sectionElement = section.current;
     const canvasElement = canvas.current;
-    if (!sectionElement || !canvasElement) return;
+    if (!near || !sectionElement || !canvasElement) return;
 
     const still = prefersStill();
     let renderer: Renderer;
@@ -109,6 +111,13 @@ export function Campaigns() {
     // The library pins the canvas to a size of its own; hand that back to CSS.
     canvasElement.style.width = "";
     canvasElement.style.height = "";
+
+    // Phones may drop the canvas in the background. The posters take over.
+    const lose = () => {
+      stage.current?.setAttribute("data-flat", "");
+      canvasElement.style.visibility = "hidden";
+    };
+    canvasElement.addEventListener("webglcontextlost", lose);
 
     const camera = new Camera(gl, { fov: 28 });
     camera.position.z = 1 / Math.tan((14 * Math.PI) / 180); // 2 units tall
@@ -136,7 +145,7 @@ export function Campaigns() {
         frustumCulled: false,
       });
       mesh.setParent(strip);
-      return { film, index, texture, uniforms, mesh, video: null as HTMLVideoElement | null, asked: false };
+      return { film, index, texture, uniforms, mesh, video: null as HTMLVideoElement | null, frames: null as ReturnType<typeof watchFrames> | null, asked: false };
     });
 
     const place = () => {
@@ -226,13 +235,14 @@ export function Campaigns() {
             const video = document.createElement("video");
             Object.assign(video, { muted: true, loop: true, playsInline: true, src: filmLoop(item.film) });
             item.video = video;
+            item.frames = watchFrames(video);
           }
           if (item.video) {
             if (distance === 0 && item.video.paused) item.video.play().catch(() => {});
             if (distance !== 0 && !item.video.paused) item.video.pause();
             if (item.video.readyState >= 2 && !item.video.paused) {
               item.texture.image = item.video;
-              item.texture.needsUpdate = true;
+              if (item.frames?.take()) item.texture.needsUpdate = true;
               item.uniforms.uReady.value = 1;
             }
           }
@@ -251,10 +261,14 @@ export function Campaigns() {
     return () => {
       stop();
       resize.disconnect();
+      canvasElement.removeEventListener("webglcontextlost", lose);
       window.removeEventListener("pointermove", move);
-      for (const { video } of items) video?.pause();
+      for (const { video, frames } of items) {
+        frames?.stop();
+        video?.pause();
+      }
     };
-  }, []);
+  }, [near]);
 
   /** Page position at which a film sits in the middle. */
   function scrollFor(index: number) {
@@ -344,7 +358,7 @@ export function Campaigns() {
               {film.title}
             </p>
           </div>
-          <div className="pointer-events-auto mt-5 flex items-center gap-6">
+          <div className="pointer-events-auto mt-5 flex flex-wrap items-center gap-x-6 gap-y-1">
             <button
               type="button"
               onClick={() => setPlaying(active)}
@@ -352,7 +366,7 @@ export function Campaigns() {
             >
               Play with sound
             </button>
-            <ul className="flex flex-1 md:max-w-90" aria-label="All campaigns">
+            <ul className="flex basis-full md:max-w-90 md:flex-1" aria-label="All campaigns">
               {films.map(({ slug, title }, index) => (
                 <li key={slug} className="flex-1">
                   <button

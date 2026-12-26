@@ -8,6 +8,7 @@ import { concertPhotos } from "@/data/photos";
 export const metadata: Metadata = {
   title: "Concert",
   description: "Live, loud, unfiltered: concert photography by Aathryx Atelier.",
+  alternates: { canonical: "/concert" },
 };
 
 export default function ConcertPage() {

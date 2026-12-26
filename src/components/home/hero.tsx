@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useIntroDone } from "@/components/intro";
 import { Wordmark } from "@/components/logo";
 import { mark } from "@/data/brand";
-import { clamp, lerp, prefersStill, runWhileVisible, smoothstep, stickyProgress } from "@/lib/motion";
+import { clamp, lerp, prefersStill, runWhileVisible, smoothstep, stickyProgress, watchFrames } from "@/lib/motion";
 
 const VERTEX = /* glsl */ `#version 300 es
 in vec2 position;
@@ -144,6 +144,14 @@ export function Hero() {
     canvasElement.style.width = "";
     canvasElement.style.height = "";
 
+    // Phones may drop the canvas in the background. The still logo takes over.
+    let lost = false;
+    const lose = () => {
+      lost = true;
+      canvasElement.style.opacity = "0";
+    };
+    canvasElement.addEventListener("webglcontextlost", lose);
+
     const map = new Texture(gl, { generateMipmaps: false, minFilter: gl.LINEAR, flipY: false });
     const footage = new Texture(gl, { generateMipmaps: false, minFilter: gl.LINEAR });
     const uniforms = {
@@ -174,7 +182,7 @@ export function Hero() {
       };
       image.src = src;
     };
-    load("/reel/mark-map.png", map, () => (mapReady = true));
+    load("/reel/mark-map.webp", map, () => (mapReady = true));
     load("/reel/reel.jpg", footage, () => (footageReady = true));
 
     const pointer = { x: 0.35, y: -0.5 };
@@ -188,6 +196,7 @@ export function Hero() {
     window.addEventListener("pointermove", move);
 
     let shown = false;
+    const frames = watchFrames(videoElement);
     const stop = runWhileVisible(
       sectionElement,
       (time, delta) => {
@@ -231,7 +240,7 @@ export function Hero() {
 
         if (videoElement.readyState >= 2) {
           footage.image = videoElement;
-          footage.needsUpdate = !videoElement.paused || !footageReady;
+          if (frames.take()) footage.needsUpdate = true;
           footageReady = true;
           uniforms.uVideoSize.value = [videoElement.videoWidth, videoElement.videoHeight];
         }
@@ -248,7 +257,7 @@ export function Hero() {
           line.current.style.fontStretch = `${lerp(50, 135, amount)}%`;
         }
 
-        if (!mapReady || !footageReady) return;
+        if (lost || !mapReady || !footageReady) return;
         renderer.render({ scene: mesh });
         if (!shown) {
           shown = true;
@@ -264,6 +273,8 @@ export function Hero() {
 
     return () => {
       stop();
+      frames.stop();
+      canvasElement.removeEventListener("webglcontextlost", lose);
       window.removeEventListener("pointermove", move);
     };
   }, []);
@@ -292,7 +303,7 @@ export function Hero() {
           muted
           loop
           playsInline
-          preload="auto"
+          preload="none"
           width={1280}
           height={720}
           aria-hidden

@@ -12,6 +12,12 @@ export function Header() {
 
   return (
     <>
+      <a
+        href="#content"
+        className="fixed top-3 left-3 z-40 -translate-y-24 rounded-full bg-bone px-5 py-3 text-sm font-medium text-ink focus-visible:translate-y-0"
+      >
+        Skip to content
+      </a>
       <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-center justify-between px-5 py-5 text-sm before:absolute before:inset-0 before:-z-1 before:h-[160%] before:bg-linear-to-b before:from-ink/75 before:to-transparent *:pointer-events-auto md:px-10 md:py-7">
         <Link href="/" aria-label={`${site.name}, home`} className="text-white">
           <Mark className="h-8 w-auto md:h-9" />
@@ -68,15 +74,17 @@ export function Header() {
         <Wordmark className="w-full" />
       </div>
 
-      <a
-        href={whatsappLink("Hi Aathryx Atelier! ")}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat with us on WhatsApp"
-        className="fixed right-5 bottom-5 z-30 grid size-14 place-items-center rounded-full bg-bone text-ink shadow-[0_0_60px_10px_color-mix(in_srgb,var(--light)_35%,transparent)] transition-[scale,background-color] duration-500 ease-out-expo hover:scale-110 hover:bg-(--light) md:right-10 md:bottom-8 md:size-16"
-      >
-        <WhatsAppIcon className="size-7 md:size-8" />
-      </a>
+      <aside aria-label="Contact">
+        <a
+          href={whatsappLink("Hi Aathryx Atelier! ")}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat with us on WhatsApp"
+          className="fixed right-5 bottom-5 z-30 grid size-14 place-items-center rounded-full bg-bone text-ink shadow-[0_0_60px_10px_color-mix(in_srgb,var(--light)_35%,transparent)] transition-[scale,background-color] duration-500 ease-out-expo hover:scale-110 hover:bg-(--light) md:right-10 md:bottom-8 md:size-16"
+        >
+          <WhatsAppIcon className="size-7 md:size-8" />
+        </a>
+      </aside>
     </>
   );
 }

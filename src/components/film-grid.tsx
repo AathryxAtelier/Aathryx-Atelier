@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState } from "react";
 import { FilmViewer } from "@/components/film-viewer";
 import { type Film, filmLoop, filmPoster, films, filmSize } from "@/data/films";
@@ -12,7 +13,7 @@ export function FilmGrid() {
     <>
       <ul className="grid grid-flow-dense grid-cols-2 gap-x-3 gap-y-10 px-3 pb-[8vh] md:grid-cols-6 md:gap-x-5 md:gap-y-16 md:px-5">
         {films.map((film, index) => (
-          <FilmCard key={film.slug} film={film} onOpen={() => setPlaying(index)} />
+          <FilmCard key={film.slug} film={film} eager={index < 2} onOpen={() => setPlaying(index)} />
         ))}
       </ul>
       <FilmViewer films={films} index={playing} onIndexChange={setPlaying} />
@@ -21,7 +22,7 @@ export function FilmGrid() {
 }
 
 /** Previews on hover or focus; opens the whole film with sound. */
-function FilmCard({ film, onOpen }: { film: Film; onOpen: () => void }) {
+function FilmCard({ film, eager, onOpen }: { film: Film; eager: boolean; onOpen: () => void }) {
   const video = useRef<HTMLVideoElement>(null);
   const [previewing, setPreviewing] = useState(false);
   const size = filmSize(film);
@@ -51,8 +52,15 @@ function FilmCard({ film, onOpen }: { film: Film; onOpen: () => void }) {
           film.shape === "wide" ? "aspect-video md:not-group-nth-last-[-n+2]/wide:aspect-auto md:not-group-nth-last-[-n+2]/wide:h-[44vw]" : "aspect-9/16 md:aspect-auto md:h-[44vw]"
         }`}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element -- already sized for this slot */}
-        <img src={filmPoster(film)} alt="" loading="lazy" {...size} className="absolute inset-0 size-full object-cover" />
+        <Image
+          src={filmPoster(film)}
+          alt=""
+          fill
+          loading={eager ? "eager" : "lazy"}
+          fetchPriority={eager ? "high" : "auto"}
+          sizes={film.shape === "wide" ? "(min-width: 768px) 66vw, 100vw" : "(min-width: 768px) 33vw, 50vw"}
+          className="object-cover"
+        />
         <video
           ref={video}
           src={filmLoop(film)}

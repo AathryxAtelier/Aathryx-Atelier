@@ -106,6 +106,15 @@
   }
 }
 
+/* The opening ad clears itself even if its script never arrives. */
+.intro {
+  animation: intro-gone 0s 8s forwards;
+}
+
+@keyframes intro-gone {
+  to { visibility: hidden; }
+}
+
 /* A sheet of black with a round hole in it, opening from the middle. */
 .iris {
   display: none;

@@ -8,6 +8,7 @@ import { momentPhotos } from "@/data/photos";
 export const metadata: Metadata = {
   title: "Moments",
   description: "What happens between the takes, by Aathryx Atelier.",
+  alternates: { canonical: "/moments" },
 };
 
 export default function MomentsPage() {

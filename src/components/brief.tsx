@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { WhatsAppIcon } from "@/components/logo";
 import { clamp } from "@/lib/motion";
 import { site, whatsappLink } from "@/data/site";
@@ -11,6 +11,8 @@ const WHEN = ["this week", "this month", "in a few months", "when it's right"];
 
 /** The contact form is an ad: your name in lights, and a sentence to finish. */
 export function Brief() {
+  // Pages stay mounted after navigation, so a fixed id would repeat.
+  const id = useId();
   const [name, setName] = useState("");
   const [what, setWhat] = useState(WHAT[0]);
   const [goal, setGoal] = useState(GOAL[0]);
@@ -26,16 +28,15 @@ export function Brief() {
 
   return (
     <section
-      id="brief"
-      aria-labelledby="brief-title"
+      aria-labelledby={`${id}title`}
       className="relative overflow-hidden bg-[radial-gradient(ellipse_80%_60%_at_50%_30%,color-mix(in_srgb,var(--light)_16%,transparent),transparent)] py-[16vh]"
     >
-      <h2 id="brief-title" className="px-5 text-center text-lg md:text-2xl">
-        <label htmlFor="brand">Put your name in lights.</label>
+      <h2 id={`${id}title`} className="px-5 text-center text-lg md:text-2xl">
+        <label htmlFor={`${id}brand`}>Put your name in lights.</label>
       </h2>
 
       <input
-        id="brand"
+        id={`${id}brand`}
         type="text"
         value={name}
         onChange={(event) => setName(event.target.value)}

@@ -7,6 +7,7 @@ import { PageHeader } from "@/components/page-header";
 export const metadata: Metadata = {
   title: "Commercial",
   description: "Campaign films by Aathryx Atelier: launches, venues, products and live events.",
+  alternates: { canonical: "/commercial" },
 };
 
 export default function CommercialPage() {

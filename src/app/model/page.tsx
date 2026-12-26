@@ -8,6 +8,7 @@ import { modelCollections } from "@/data/photos";
 export const metadata: Metadata = {
   title: "Model",
   description: "Portraits, editorial and talent campaigns by Aathryx Atelier.",
+  alternates: { canonical: "/model" },
 };
 
 export default function ModelPage() {
