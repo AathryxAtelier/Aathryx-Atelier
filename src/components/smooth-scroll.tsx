@@ -7,11 +7,11 @@ import { useIntroDone } from "@/components/intro";
 let lenis: Lenis | null = null;
 
 /** Scrolls the page by or to a position, through Lenis when it is running. */
-export function scrollPage(top: number, { immediate = false } = {}) {
-  if (lenis) lenis.scrollTo(top, { immediate, duration: 1.2 });
+export function scrollPage(top: number) {
+  if (lenis) lenis.scrollTo(top, { duration: 1.2 });
   else {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top, behavior: immediate || still ? "instant" : "smooth" });
+    window.scrollTo({ top, behavior: still ? "instant" : "smooth" });
   }
 }
 

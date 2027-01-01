@@ -6,6 +6,9 @@
 /* Room for the four slanted doors, and the shape for them. */
 @custom-variant doors (@media (min-width: 64rem) and (min-aspect-ratio: 11/10));
 
+/* Room to set the big picture and its choices side by side. */
+@custom-variant stage (@media (min-width: 64rem) and (min-height: 34rem) and (orientation: landscape));
+
 /* The colour of the light in the room. Films change it as they pass. */
 @property --light {
   syntax: "<color>";
@@ -38,6 +41,23 @@
   /* Type that opens from condensed to wide, like a shutter. */
   --animate-widen: widen 1.4s var(--ease-out-expo) both;
 
+  /* A photo coming up in the developer: dark and close, then clear. */
+  --animate-develop: develop 0.8s var(--ease-out-expo) both;
+  /* A new sheet of studio paper pulled down over the last. */
+  --animate-unroll: unroll 0.8s var(--ease-in-out-quint) both;
+  /* One act's turn in the line-up. The next act comes on when it ends. */
+  --animate-turn: turn 5s linear both;
+
+  @keyframes develop {
+    from { opacity: 0; scale: 1.06; }
+  }
+  @keyframes turn {
+    from { scale: 0 1; }
+  }
+  @keyframes unroll {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0); }
+  }
   @keyframes rise {
     from { opacity: 0; translate: 0 var(--rise, 40px); }
   }
@@ -135,6 +155,19 @@
   padding-right: max(var(--gutter-tight), env(safe-area-inset-right));
 }
 
+/* Sides that melt into the glow behind an upright picture. */
+@utility feather {
+  mask-image: linear-gradient(to right, transparent, black 14%, black 86%, transparent);
+}
+
+/* Strips of choices scroll by swipe, wheel or arrow key, without a bar. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* Drifts into place as it scrolls into view, where the browser can do that. */
 @utility reveal {
   @media (prefers-reduced-motion: no-preference) {
@@ -145,6 +178,25 @@
       --rise: 90px;
     }
   }
+}
+
+/* Cards come out of the dark at one edge of a strip and go back into it at the other. */
+@utility into-light {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      animation: from-dark linear backwards, to-dark linear forwards;
+      animation-timeline: view(inline);
+      animation-range: entry 0% entry 85%, exit 15% exit 100%;
+    }
+  }
+}
+
+@keyframes from-dark {
+  from { opacity: 0.2; translate: 0 1.5rem; }
+}
+
+@keyframes to-dark {
+  to { opacity: 0.2; translate: 0 1.5rem; }
 }
 
 /* Words lit from the top down as they climb the screen. */

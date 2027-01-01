@@ -99,6 +99,12 @@ export interface Collection {
   photos: Photo[];
 }
 
+/** Someone on the Model page. */
+export interface Cast extends Collection {
+  /** The studio paper behind them, dark enough for white type. */
+  paper: string;
+}
+
 export const portraits = { founder: founderPortrait, nippon: nipponPortrait };
 
 /** Home page: the dark room. */
@@ -127,10 +133,11 @@ export const wallPhotos: Photo[] = [
 ];
 
 /** Model page. */
-export const modelCollections: Collection[] = [
+export const modelCollections: Cast[] = [
   {
     id: "urfi",
     name: "Urfi Javed",
+    paper: "#1b2c36",
     photos: [
       {
         src: urfi01,
@@ -173,6 +180,7 @@ export const modelCollections: Collection[] = [
   {
     id: "arpita",
     name: "Arpita",
+    paper: "#3d0a17",
     photos: [
       {
         src: arpita01,
@@ -215,6 +223,7 @@ export const modelCollections: Collection[] = [
   {
     id: "nikita",
     name: "Nikita Yadav",
+    paper: "#33363a",
     photos: [
       {
         src: nikita01,
@@ -269,6 +278,7 @@ export const modelCollections: Collection[] = [
   {
     id: "laqshay",
     name: "Laqshay Kapoor",
+    paper: "#3a1f10",
     photos: [
       {
         src: laqshay01,
