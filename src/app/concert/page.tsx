@@ -1,8 +1,7 @@
 import { Brief } from "@/components/brief";
 import { Footer } from "@/components/footer";
 import { JsonLd } from "@/components/json-ld";
-import { PageHeader } from "@/components/page-header";
-import { PhotoCollections } from "@/components/photo-collections";
+import { LineUp } from "@/components/showcase/line-up";
 import { concertCollections } from "@/data/photos";
 import { photosPage, pageMetadata } from "@/lib/seo";
 
@@ -13,11 +12,10 @@ export default function ConcertPage() {
     <>
       <JsonLd data={photosPage("/concert", concertCollections.flatMap(({ photos }) => photos))} />
       <main>
-        <PageHeader title="Concert">
+        <LineUp title="Concert" acts={concertCollections}>
           Live, loud, unfiltered. The crowd, the lights, the one second nobody
           can ask for again.
-        </PageHeader>
-        <PhotoCollections collections={concertCollections} />
+        </LineUp>
         <Brief />
       </main>
       <Footer />

@@ -17,7 +17,7 @@ export interface Film {
  */
 export const filmsPublished: string | undefined = undefined;
 
-/** Campaign films, in the order they run through the wave on the home page. */
+/** Campaign films, in order. The home page shows the first six. */
 export const films: Film[] = [
   {
     slug: "walker-world",
